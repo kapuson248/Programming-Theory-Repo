@@ -9,6 +9,9 @@ public class GameManager : MonoBehaviour
     public bool gameIsActive = true;
     public TextMeshProUGUI gameOverText;
     public TextMeshProUGUI restartText;
+    public TextMeshProUGUI timerText;
+
+    private float timer = 0f;
 
     private void Awake()
     {
@@ -31,6 +34,12 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (gameIsActive)
+        {
+            timer += Time.deltaTime;
+            UpdateTimerDisplay();
+        }
+
         if (Input.GetKeyDown(KeyCode.Space) && !gameIsActive)
         {
             RestartGame();
@@ -39,10 +48,12 @@ public class GameManager : MonoBehaviour
 
     private void StartGame()
     {
+        timer = 0f;
         gameIsActive = true;
     }
     public void EndGame()
     {
+        UpdateTimerDisplay();
         gameIsActive = false;
         GameOverUI(true);
     }
@@ -54,5 +65,18 @@ public class GameManager : MonoBehaviour
     {
         gameOverText.gameObject.SetActive(state);
         restartText.gameObject.SetActive(state);
+    }
+    private void UpdateTimerDisplay()
+    {
+        int minutes = Mathf.FloorToInt(timer / 60);
+        int seconds = Mathf.FloorToInt(timer % 60);
+
+
+        string timeString = string.Format("Timer: " + "{0:00}:{1:00}", minutes, seconds);
+
+        if (timerText != null)
+        {
+            timerText.text = timeString;
+        }
     }
 }
