@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// INHERITANCE
 public class Obstacles : MonoBehaviour
 {
     [SerializeField]private float speed = 5f;

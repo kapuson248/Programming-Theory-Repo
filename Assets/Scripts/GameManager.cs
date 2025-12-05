@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+    // ENCAPSULATION
     public static GameManager Instance { get; private set; }
 
     public bool gameIsActive = true;
@@ -53,6 +54,7 @@ public class GameManager : MonoBehaviour
     }
     public void EndGame()
     {
+        // ABSTRACTION
         UpdateTimerDisplay();
         gameIsActive = false;
         GameOverUI(true);
@@ -61,6 +63,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(0);
     }
+    // ABSTRACTION
     private void GameOverUI(bool state)
     {
         gameOverText.gameObject.SetActive(state);

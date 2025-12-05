@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class AudioPlayer : MonoBehaviour
 {
+    // ENCAPSULATION
     public static AudioPlayer Instance { get; private set; }
 
     public List<AudioClip> playlist = new List<AudioClip>();

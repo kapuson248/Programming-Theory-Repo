@@ -11,12 +11,9 @@ public class Player : MonoBehaviour
     [SerializeField] private bool isGrounded = true;
     private Vector3 rotationAxis = Vector3.right;
 
-    // Движение
     [SerializeField] private float[] laneXPosition = { -2f, 0f, 2f };
     [SerializeField] private float laneMoveSpeed = 10f;
-    // Прыжок
     [SerializeField] private float jumpForce = 8f;
-    // Вращение
     [SerializeField] private float rotationSpeed = 300f;
 
     private void Start()
@@ -28,39 +25,41 @@ public class Player : MonoBehaviour
             enabled = false;
         }
 
-        // Движение
         playerPosition = transform.position;
         playerPosition.x = laneXPosition[currentLaneIndex];
         transform.position = playerPosition;
     }
     private void Update()
     {
-        // Вращение
+
         float angle = rotationSpeed * Time.deltaTime;
         transform.Rotate(rotationAxis, angle);
 
-        // Движение
+
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
         {
+            // POLYMORPHISM
             PlayerMove(-1);
         }
         else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
         {
+            // POLYMORPHISM
             PlayerMove(1);
         }
 
         // Прыжок
         if (Input.GetKey(KeyCode.Space) && isGrounded || Input.GetKey(KeyCode.UpArrow) && isGrounded)
         {
+            // POLYMORPHISM
             PlayerMove("jump");
         }
 
-        // Движение
         Vector3 newXPosition = Vector3.Lerp(transform.position, playerPosition, laneMoveSpeed * Time.deltaTime);
         newXPosition.y = transform.position.y;
         transform.position = newXPosition;
     }
 
+    // POLYMORPHISM
     private void PlayerMove(int direction)
     {
         AudioPlayer.Instance.AudioPlaer(1);
@@ -73,6 +72,7 @@ public class Player : MonoBehaviour
         }
     }
 
+    // POLYMORPHISM
     private void PlayerMove(string keyword)
     {
         AudioPlayer.Instance.AudioPlaer(2);

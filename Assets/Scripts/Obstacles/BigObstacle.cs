@@ -1,6 +1,6 @@
 using UnityEngine;
 
-
+// INHERITANCE
 public class BigObstacle : Obstacles
 {
     private static bool isRedTurn = true;

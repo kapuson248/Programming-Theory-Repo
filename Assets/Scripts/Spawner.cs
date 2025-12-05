@@ -15,10 +15,9 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
+        // ABSTRACTION
         GameStatus();
-
         SpawnObjects();
-
         StartCoroutine(SpawnRoutine());
     }
 
@@ -36,7 +35,7 @@ public class Spawner : MonoBehaviour
             {
                 spawnInterval = 1f;
             }
-
+            // ABSTRACTION
             GameStatus();
             SpawnObjects();
         }
