@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
@@ -10,24 +11,23 @@ public class Spawner : MonoBehaviour
 
     [SerializeField] private float spawnInterval = 2f;
 
-    void Start()
+    private bool gameStatus;
+
+    private void Start()
     {
+        GameStatus();
+
         SpawnObjects();
+
         StartCoroutine(SpawnRoutine());
     }
 
-    void Update()
+    private IEnumerator SpawnRoutine()
     {
-        
-    }
-
-    IEnumerator SpawnRoutine()
-    {
-
-        while (true)
+        while (gameStatus)
         {
             yield return new WaitForSeconds(spawnInterval);
-            SpawnObjects();
+
             if (spawnInterval > 1f)
             {
                 spawnInterval = spawnInterval - 0.025f;
@@ -36,11 +36,21 @@ public class Spawner : MonoBehaviour
             {
                 spawnInterval = 1f;
             }
+
+            GameStatus();
+            SpawnObjects();
         }
+    }
+
+    private void GameStatus()
+    {
+        gameStatus = GameManager.Instance.gameIsActive;
     }
 
     private void SpawnObjects()
     {
+        if(gameStatus)
+        { 
         int numToSpawn = Random.Range(1, 4);
 
         List<int> availableIndices = new List<int> { 0, 1, 2 };
@@ -64,21 +74,22 @@ public class Spawner : MonoBehaviour
             smallSquareIndex = selectedIndices[indexInSelectedList];
         }
 
-        foreach (int spawnIndex in selectedIndices)
-        {
-            Transform spawnPoint = spawnPoints[spawnIndex];
-            GameObject prefabToSpawn;
-
-            if (spawnIndex == smallSquareIndex)
+            foreach (int spawnIndex in selectedIndices)
             {
-                prefabToSpawn = smallObstacle;
-            }
-            else
-            {
-                prefabToSpawn = bigObstacle;
-            }
+                Transform spawnPoint = spawnPoints[spawnIndex];
+                GameObject prefabToSpawn;
 
-            Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);
+                if (spawnIndex == smallSquareIndex)
+                {
+                    prefabToSpawn = smallObstacle;
+                }
+                else
+                {
+                    prefabToSpawn = bigObstacle;
+                }
+
+                Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);
+            }
         }
     }
 }

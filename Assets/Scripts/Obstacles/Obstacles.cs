@@ -4,10 +4,21 @@ public class Obstacles : MonoBehaviour
 {
     [SerializeField]private float speed = 5f;
 
-    void Update()
+    private bool gameStatus;
+
+    private void Start()
     {
-        MoveTowards();
-        
+        GameStatus();
+    }
+
+    private void Update()
+    {
+        GameStatus();
+
+        if (gameStatus)
+        {
+            MoveTowards();
+        }
     }
 
     private void MoveTowards()
@@ -19,5 +30,9 @@ public class Obstacles : MonoBehaviour
         Vector3 currentPosition = transform.position;
         currentPosition.z += -speed * Time.deltaTime;
         transform.position = currentPosition;
+    }
+    private void GameStatus()
+    {
+        gameStatus = GameManager.Instance.gameIsActive;
     }
 }

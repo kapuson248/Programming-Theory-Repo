@@ -23,7 +23,6 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         if (rb == null)
         {
-            Debug.LogError("Ошибка: Требуется компонент Rigidbody для прыжка!");
             enabled = false;
         }
 
@@ -82,6 +81,12 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
+        }
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            GameManager.Instance.EndGame();
+
+            Destroy(gameObject);
         }
     }
 
