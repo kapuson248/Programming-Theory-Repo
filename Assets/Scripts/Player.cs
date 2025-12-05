@@ -50,7 +50,7 @@ public class Player : MonoBehaviour
         // Прыжок
         if (Input.GetKey(KeyCode.Space) && isGrounded || Input.GetKey(KeyCode.UpArrow) && isGrounded)
         {
-            PlayerMove();
+            PlayerMove("jump");
         }
 
         // Движение
@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void PlayerMove()
+    private void PlayerMove(string keyword)
     {
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
