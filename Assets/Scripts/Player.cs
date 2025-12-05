@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
@@ -21,6 +22,7 @@ public class Player : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
+
         if (rb == null)
         {
             enabled = false;
@@ -36,7 +38,7 @@ public class Player : MonoBehaviour
         // Вращение
         float angle = rotationSpeed * Time.deltaTime;
         transform.Rotate(rotationAxis, angle);
-    
+
         // Движение
         if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
         {
@@ -61,8 +63,10 @@ public class Player : MonoBehaviour
 
     private void PlayerMove(int direction)
     {
+        AudioPlayer.Instance.AudioPlaer(1);
+
         int newLaneIndex = currentLaneIndex + direction;
-        if (newLaneIndex >= 0 && newLaneIndex < laneXPosition.Length) 
+        if (newLaneIndex >= 0 && newLaneIndex < laneXPosition.Length)
         {
             currentLaneIndex = newLaneIndex;
             playerPosition.x = laneXPosition[currentLaneIndex];
@@ -71,6 +75,8 @@ public class Player : MonoBehaviour
 
     private void PlayerMove(string keyword)
     {
+        AudioPlayer.Instance.AudioPlaer(2);
+
         rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         isGrounded = false;
@@ -84,10 +90,9 @@ public class Player : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            AudioPlayer.Instance.AudioPlaer(3);
             GameManager.Instance.EndGame();
-
             Destroy(gameObject);
         }
     }
-
 }
